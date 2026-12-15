@@ -1,14 +1,14 @@
 /*
     module  : prog.c
-    version : 1.1
-    date    : 03/21/24
+    version : 1.2
+    date    : 12/12/26
 */
 #include "globals.h"
 
 /*
  * pushcode pushes a term onto the code list.
  */
-void pushcode(pEnv env, NodeList *term)
+void pushcode(pEnv env, NodeList term)
 {
     vec_copy_reverse(env->code, term);
 }

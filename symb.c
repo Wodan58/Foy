@@ -1,7 +1,7 @@
 /*
     module  : symb.c
-    version : 1.5
-    date    : 09/17/24
+    version : 1.6
+    date    : 12/12/26
 */
 #include "globals.h"
 
@@ -78,7 +78,7 @@ static int definition(pEnv env, int ch)
     int index;
     Entry ent;
     char *name;
-    NodeList *term;
+    NodeList term;
 
     if (env->sym == LIBRA || env->sym == PRIVATE || env->sym == HIDE
 			  || env->sym == MODULE_ || env->sym == CONST_) {

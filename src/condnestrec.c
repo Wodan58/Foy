@@ -1,7 +1,7 @@
 /*
     module  : condnestrec.c
-    version : 1.1
-    date    : 03/21/24
+    version : 1.2
+    date    : 09/20/26
 */
 #ifndef CONDNESTREC_C
 #define CONDNESTREC_C
@@ -63,7 +63,7 @@ void condnestrec_(pEnv env)
 	    /*
 		jump on false to the next cond line; remove condition code
 	    */
-	    code(env, pfalse_);
+	    code(env, fjump_);
 	    /*
 		save and restore the stack, if needed
 	    */

@@ -1,7 +1,7 @@
 /*
  *  module  : writ.c
- *  version : 1.5
- *  date    : 10/11/24
+ *  version : 1.6
+ *  date    : 12/12/26
  */
 #include "globals.h"
 
@@ -116,7 +116,7 @@ anon_prime:
 /*
  * writeterm prints the contents of a list in readable format to stdout.
  */
-void writeterm(pEnv env, NodeList *term)
+void writeterm(pEnv env, NodeList term)
 {
     int i, j;
     Node node;
@@ -133,7 +133,7 @@ void writeterm(pEnv env, NodeList *term)
 /*
  * writecode prints the contents of a list in readable format to stdout.
  */
-void writecode(pEnv env, NodeList *term)
+void writecode(pEnv env, NodeList term)
 {
     int i;
     Node node;

@@ -1,7 +1,7 @@
 /*
     module  : save.c
-    version : 1.2
-    date    : 10/15/24
+    version : 1.3
+    date    : 12/12/26
 */
 #include "globals.h"
 #include "builtin.h"
@@ -10,7 +10,7 @@
  * Save the stack just before executing a program. Restore it afterwards
  * without num items and including the new top of the stack.
  */
-void save(pEnv env, NodeList *list, int num, int remove)
+void save(pEnv env, NodeList list, int num, int remove)
 {
     Node node;
     int status;

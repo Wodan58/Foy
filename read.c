@@ -1,7 +1,7 @@
 /*
     module  : read.c
-    version : 1.3
-    date    : 10/11/24
+    version : 1.4
+    date    : 12/12/26
 */
 #include "globals.h"
 
@@ -63,7 +63,7 @@ next:
 /*
  * list2set converts a list to a set.
  */
-static uint64_t list2set(NodeList *list)
+static uint64_t list2set(NodeList list)
 {
     int i;
     Node node;
@@ -85,11 +85,11 @@ static uint64_t list2set(NodeList *list)
 /*
  * readfactor reads a Joy factor and appends it to term.
  */
-int readfactor(pEnv env, NodeList *term, int ch)
+int readfactor(pEnv env, NodeList term, int ch)
 {
     Entry ent;
     Node node;
-    NodeList *temp;
+    NodeList temp;
     int index, flags = 0;
 
     switch (env->sym) {
@@ -196,7 +196,7 @@ int readfactor(pEnv env, NodeList *term, int ch)
 /*
  * readterm reads a Joy term. The factors are stored in term.
  */
-int readterm(pEnv env, NodeList *term, int ch)
+int readterm(pEnv env, NodeList term, int ch)
 {
     int sym;
 

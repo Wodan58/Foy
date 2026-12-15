@@ -1,7 +1,7 @@
 /*
     module  : globals.h
-    version : 1.21
-    date    : 10/11/24
+    version : 1.22
+    date    : 12/12/26
 */
 #include <stdio.h>
 #include <string.h>
@@ -28,11 +28,7 @@
 
 #define USE_KHASHL
 
-#ifdef _MSC_VER
-#include "../joy1/gc-8.2.8/include/gc.h"
-#else
-#include <gc.h>			/* system installed BDW */
-#endif
+#include <gc.h>			/* requires -I flag */
 #include "kvec.h"
 #include "khashl.h"
 
@@ -158,14 +154,18 @@ typedef enum {
 typedef struct Env *pEnv;		/* global variables */
 typedef void (*proc_t)(pEnv);		/* procedure */
 typedef unsigned char Operator;		/* opcode / datatype */
-typedef vector(struct Node) NodeList;	/* vector type */
+typedef struct Node Node;		/* forward */
+typedef vector(Node) *NodeList;		/* forward */
+typedef char *char_p;			/* pointer to char */
+typedef char char_s;			/* dynamic string */
+typedef char char_b;			/* push back buffer */
 
 typedef union {
     int64_t num;	/* USR, BOOLEAN, CHAR, INTEGER */
     proc_t proc;	/* ANON_FUNCT */
     uint64_t set;	/* SET */
     char *str;		/* STRING */
-    NodeList *lis;	/* LIST */
+    NodeList lis;	/* LIST */
     double dbl;		/* FLOAT */
     FILE *fil;		/* FILE */
     int ent;		/* SYMBOL */
@@ -185,7 +185,7 @@ typedef struct Token {
 typedef struct Entry {
     char *name, is_user, flags, is_ok;
     union {
-	NodeList *body;
+	NodeList body;
 	proc_t proc;
     } u;
 } Entry;
@@ -206,11 +206,11 @@ typedef struct Env {
     char **g_argv;		/* command line */
     char *homedir;		/* HOME or HOMEPATH */
     char *mod_name;		/* name of module */
-    vector(char *) *pathnames;	/* pathnames to be searched when including */
-    vector(char) *string;	/* value */
-    vector(char) *pushback;	/* push back buffer */
+    vector(char_p) *pathnames;	/* pathnames to be searched when including */
+    vector(char_s) *string;	/* value */
+    vector(char_b) *pushback;	/* push back buffer */
     vector(Token) *tokens;	/* read ahead table */
-    NodeList *code, *stack;	/* code and data area */
+    NodeList code, stack;	/* code and data area */
     vector(Entry) *symtab;	/* symbol table */
     symtab_t *hash;		/* hash tables that index the symbol table */
     funtab_t *prim;
@@ -238,7 +238,7 @@ typedef struct Env {
 } Env;
 
 /* arty.c */
-int arity(pEnv env, NodeList *quot, int num);
+int arity(pEnv env, NodeList quot, int num);
 /* main.c */
 void abortexecution_(int num);
 void dump(pEnv env);
@@ -261,15 +261,15 @@ void inisymboltable(pEnv env);	/* initialise */
 /* parm.c */
 void parm(pEnv env, int num, Params type, char *file);
 /* prog.c */
-void pushcode(pEnv env, NodeList *term);
+void pushcode(pEnv env, NodeList term);
 void code(pEnv env, proc_t proc);
 void push(pEnv env, int64_t num);
 void prime(pEnv env, Node node);
 /* read.c */
-int readfactor(pEnv env, NodeList *term, int ch);
-int readterm(pEnv env, NodeList *term, int ch);
+int readfactor(pEnv env, NodeList term, int ch);
+int readterm(pEnv env, NodeList term, int ch);
 /* save.c */
-void save(pEnv env, NodeList *list, int num, int remove);
+void save(pEnv env, NodeList list, int num, int remove);
 /* scan.c */
 void inilinebuffer(pEnv env);
 int getch(pEnv env);
@@ -285,7 +285,7 @@ int compound_def(pEnv env, int ch);
 void hide_inner_modules(pEnv env, int flag);
 /* writ.c */
 void writefactor(pEnv env, Node node);
-void writeterm(pEnv env, NodeList *term);
-void writecode(pEnv env, NodeList *term);
+void writeterm(pEnv env, NodeList term);
+void writecode(pEnv env, NodeList term);
 /* error.c */
 void execerror(pEnv env, char *str, char *op);

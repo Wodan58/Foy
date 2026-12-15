@@ -1,7 +1,7 @@
 /*
     module  : arty.c
-    version : 1.3
-    date    : 09/17/24
+    version : 1.4
+    date    : 12/12/26
 */
 #include "globals.h"
 
@@ -34,11 +34,11 @@ static int aggr_size(Node node)
  * are handled by returning -1. Unknown only means that it is considered
  * too difficult to try to figure out what the stack effect is.
  */
-int arity(pEnv env, NodeList *quot, int num)
+int arity(pEnv env, NodeList quot, int num)
 {
     char *str;
     int aggr, prog;				/* step combinator */
-    NodeList *list;
+    NodeList list;
     Node node, prev, prevprev;
 
     vec_init(list);
